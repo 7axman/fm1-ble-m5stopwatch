@@ -1,0 +1,27 @@
+# FM-1 × M5Stack StopWatch — Research Bundle
+
+> Public-source research bundle (compiled 2026-12-26) on adding wireless connectivity to the M-VAVE FM-1 pocket groovebox/synthesizer (JieLi AC791N) and pairing it with the M5Stack StopWatch C152 smartwatch (ESP32-S3): three ranked integration architectures (USB-MIDI host / BLE-MIDI / Wi-Fi UDP), a master BLE firmware specification, and a live sweep of community FM-1 firmwares that ship BLE-MIDI. Every fact carries a tag — [M] = verified against a public primary source, [E] = engineering inference, [U] = unverified with its verification path named. Nothing in this bundle was executed on hardware; every bench step is gated on explicit device-owner approval.
+
+## Start Here
+
+Reading order for a cold agent:
+
+1. Integration work (watch/controller ↔ FM-1): read [FM1-M5STOPWATCH-BRIEF-LLMS.md](FM1-M5STOPWATCH-BRIEF-LLMS.md) first — hardware facts, three ranked architectures with recipes, gotchas, ecosystem directory, open questions.
+2. Firmware work (custom FM-1 BLE firmware): read [FM1-BLE-CFW-MASTER-SPEC.md](FM1-BLE-CFW-MASTER-SPEC.md) — decision table, platform API map, dev/test loop, footgun and open-question checklists.
+3. Ecosystem/landscape work (what the fleet actually ships): read [FM1-BLE-MIDI-FLEET-LIVE.md](FM1-BLE-MIDI-FLEET-LIVE.md) — every FM-1 custom firmware shipping BLE-MIDI, plus audio-only contrasts and test recipes.
+
+## Files
+
+- [README.md](README.md) — bundle index: TL;DR for cold LLM agents, file map, conventions ([M]/[E]/[U] tag legend).
+- [FM1-M5STOPWATCH-BRIEF-LLMS.md](FM1-M5STOPWATCH-BRIEF-LLMS.md) — one-read integration brief for FM-1 × StopWatch C152 over USB-MIDI, BLE-MIDI, or Wi-Fi/UDP.
+- [FM1-BLE-CFW-MASTER-SPEC.md](FM1-BLE-CFW-MASTER-SPEC.md) — master spec for clean BLE on any custom FM-1 firmware and watch-side integration.
+- [FM1-BLE-MIDI-FLEET-LIVE.md](FM1-BLE-MIDI-FLEET-LIVE.md) — live BLE-MIDI fleet sweep of FM-1 custom firmwares (deep-verified + directory-verified tables).
+- [humans.txt](humans.txt) — who compiled this bundle and which communities made it possible.
+- [LICENSE](LICENSE) — Creative Commons Attribution 4.0 International (CC-BY-4.0), full legal text.
+- [SHA256SUMS](SHA256SUMS) — SHA-256 integrity manifest for the content files (`shasum -a 256 -c SHA256SUMS`).
+
+## Ground Rules
+
+- Respect the [M]/[E]/[U] tags: never present an [E] inference or [U] gap as a verified fact, and re-verify any [M] claim older than its stated verification date before relying on it.
+- Do not invent FM-1 tempo CCs or note mappings: the only documented precedent maps FX-channel notes under IN=NOTES/IN=CH configs, which are mutually exclusive with IN=CLOCK — the clock path is Real-Time MIDI (0xF8/0xFA/0xFC) with the FM-1 in master-sync.
+- Hardware actions (flashing, wiring, USB-host bring-up, bench measurement) are never executed from these documents — they are recipes gated on explicit owner approval, one variable at a time, with rollback paths.

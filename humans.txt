@@ -1,0 +1,25 @@
+/* HUMANS.TXT — humanstxt.org format */
+
+/* CURATOR */
+  Curator:    7axman — https://github.com/7axman
+  Method:     compiled from public primary sources (GitHub repos/READMEs,
+              community wiki, official docs), with AI research & review
+              assistance. Every claim tagged [M]/[E]/[U]; nothing executed
+              on hardware.
+
+/* THANKS */
+  The M-VAVE FM-1 community — the fm1-dev wiki, fm-1-subcore, fm1-base,
+  Melodee, Optimist, fm1-custom-fw-hub, Fm1PunchEffect, ESP32_Host_MIDI,
+  and everyone else keeping a 1 MB groovebox hackable in 2026.
+  The M5Stack StopWatch C152 community — M5StopWatch-UserDemo factory
+  firmware, the stefpappas app ecosystem, and the jacobe603 hardware
+  reference that made LLM-assisted watch firmware work sane.
+
+/* BUNDLE */
+  Last update:  2026-12-26
+  Format:       Markdown + llms.txt + SHA-256
+  License:      CC-BY-4.0 (see LICENSE)
+  Hardware touched: none — every recipe herein is gated on owner approval.
+
+  If you find a stale [M] claim or a missing citation: please open an
+  issue. Corrections are how research bundles stay true.
