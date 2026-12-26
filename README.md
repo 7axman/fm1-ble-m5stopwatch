@@ -1,10 +1,10 @@
-# FM-1 Wireless Research Bundle — Index (README)
+# M-VAVE FM-1 × M5Stack StopWatch C152 — Wireless & BLE-MIDI Guide
 
 [llms.txt](llms.txt) · [Integration Brief](FM1-M5STOPWATCH-BRIEF-LLMS.md) · [BLE Master Spec](FM1-BLE-CFW-MASTER-SPEC.md) · [Live Fleet Sweep](FM1-BLE-MIDI-FLEET-LIVE.md) · [humans.txt](humans.txt)
 
-> A research bundle on adding wireless connectivity to the M-VAVE FM-1 pocket groovebox/synthesizer (JieLi AC791N) and pairing it with an M5Stack StopWatch C152 (ESP32-S3) wrist controller. Compiled and verified 2026-12-26 from public primary sources (GitHub repos/READMEs, the fm1-dev community wiki, M5Stack official docs, two public firmware directories). Every fact carries a tag: **[M]** = verified against a primary source on that date · **[E]** = engineering inference · **[U]** = unverified, with its verification path named. Public URLs and repo names only — no credentials, no private infrastructure, no personal data. Nothing in this bundle has been executed on hardware; every bench step requires explicit device-owner approval.
+> An open research guide on adding wireless MIDI to the **M-VAVE FM-1** pocket groovebox/synthesizer (JieLi AC791N) and pairing it with the **M5Stack StopWatch C152** (ESP32-S3) wrist controller — covering USB-MIDI host, BLE-MIDI, Wi-Fi UDP, and a live sweep of shipping custom firmwares. Compiled and verified 2026-12-26 from public primary sources (GitHub repos/READMEs, the fm1-dev community wiki, M5Stack official docs, and two firmware directories). Every claim carries an evidence tag: **[M]** verified against a primary source on that date · **[E]** engineering inference · **[U]** unverified, with the check needed to prove it. Hardware recipes are untested on the bench; proceed carefully with backups.
 
-## TL;DR (10 lines for a cold-arriving LLM agent)
+## At a Glance
 
 1. Target device: M-VAVE FM-1 — JieLi AC791N (pi32v2 dual-core, 1 MB execute-in-place flash, no external RAM), one 2.4 GHz radio shared by BLE + Wi-Fi; stock firmware uses Bluetooth only.
 2. Verified wireless costs: own-stack BLE-MIDI = +41–46 KB flash / +10 KB RAM; vendor JieLi-library BLE = +124/+45 KB (+24 KB pool) and cannot coexist with Wi-Fi ("together they don't fit in RAM"); own-stack Wi-Fi (UDP-only) = +18.6 KB / +3.8 KB.
@@ -29,9 +29,8 @@
 
 ## Conventions
 
-- Tag legend [M]/[E]/[U] as defined above; every [M] claim names its public source (repo, README section, wiki page, or official doc) and the verification date 2026-12-26.
-- All URLs are public; no credentials, tokens, private hostnames, or personal data appear in any bundled document.
-- Hardware actions (flashing, wiring, host bring-up, bench measurement) are never executed by these documents — they are recipes gated on explicit device-owner approval, one variable at a time, with rollback paths.
+- Tag legend **[M]** / **[E]** / **[U]** as defined above; every **[M]** claim names its public source (repo, README section, wiki page, or official doc) and verification date (2026-12-26).
+- Hardware recipes (flashing, wiring, USB-host bring-up, bench measurement) are provided as reference steps only — test one variable at a time with rollback paths.
 
 ## License & Contributing
 
